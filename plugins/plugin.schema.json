@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["plugins"],
+  "properties": {
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "capabilities", "unsupported_capabilities", "default_profile", "execution"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "name": {"type": "string", "minLength": 1, "maxLength": 80},
+          "description": {"type": "string", "minLength": 1},
+          "capabilities": {"type": "array", "items": {"type": "string"}},
+          "unsupported_capabilities": {"type": "array", "items": {"type": "string"}},
+          "default_profile": {"type": "object"},
+          "execution": {
+            "type": "object",
+            "required": ["type", "third_party_code"],
+            "properties": {
+              "type": {"const": "declared-data"},
+              "third_party_code": {"const": false}
+            }
+          }
+        }
+      }
+    }
+  }
+}

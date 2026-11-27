@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=78"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autocut-ai"
+version = "0.1.0"
+description = "Local-first AI-assisted video editing workstation with version-gated Jianying integration"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["PySide6-Essentials>=6.8,<7", "PySide6-Addons>=6.8,<7", "mcp>=1.26,<2", "psutil>=6", "httpx>=0.28,<1", "filelock>=3.16"]
+
+[project.optional-dependencies]
+speech = ["faster-whisper>=1.2,<2"]
+jianying = ["pyJianYingDraft>=0.3.1,<0.4", "pywinauto>=0.6.9; sys_platform == 'win32'"]
+dev = ["pytest>=8", "pyinstaller>=6", "pip-audit>=2"]
+
+[project.scripts]
+autocut = "autocut.cli:main"
+autocut-mcp = "autocut.mcp_server:main"
+
+[project.gui-scripts]
+autocut-ai = "autocut.desktop:main"
+
+[tool.setuptools.packages.find]
+include = ["autocut*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+

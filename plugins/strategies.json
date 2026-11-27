@@ -1,0 +1,33 @@
+{
+  "$schema": "./plugin.schema.json",
+  "plugins": [
+    {
+      "id": "short-video",
+      "name": "Short Video",
+      "description": "Uses detected scenes, silence and speech as evidence for a compact timeline. Does not invent semantic intent.",
+      "capabilities": ["scene_analysis", "silence_trimming", "subtitles", "music_overlay", "reframe_crop"],
+      "unsupported_capabilities": ["speaker_diarization", "semantic_story_understanding", "jianying_premium_effects"],
+      "default_profile": {
+        "aspect": "9:16",
+        "max_duration_seconds": 60,
+        "remove_silence": true,
+        "subtitle_style": {"font_size": 0.055, "position": "bottom"}
+      },
+      "execution": {"type": "declared-data", "third_party_code": false}
+    },
+    {
+      "id": "cinematic",
+      "name": "Cinematic",
+      "description": "Emphasizes stable scene selections and color normalization without claiming film-quality semantic judgment.",
+      "capabilities": ["scene_analysis", "color_grading", "fades", "subtitles"],
+      "unsupported_capabilities": ["semantic_highlight_ranking", "auto_music_composition"],
+      "default_profile": {
+        "aspect": "16:9",
+        "max_duration_seconds": 180,
+        "remove_silence": false,
+        "subtitle_style": {"font_size": 0.04, "position": "bottom"}
+      },
+      "execution": {"type": "declared-data", "third_party_code": false}
+    }
+  ]
+}
