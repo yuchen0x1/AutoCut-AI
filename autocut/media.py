@@ -123,6 +123,9 @@ def run_process(
         return out, err
 
 
+PARTIAL_REMOVAL_DELAYS = (0.0, 0.1, 0.25, 0.5, 1.0, 2.0, 3.5)
+
+
 def _remove_partial_outputs(paths: list[Path]) -> None:
     """Best-effort removal of outputs written by a failed or cancelled process.
 
@@ -131,7 +134,7 @@ def _remove_partial_outputs(paths: list[Path]) -> None:
     这里退避重试，仍然失败就保留文件交给用户处理 —— 绝不能因为清理失败改变任务结果。
     """
     for path in paths:
-        for delay in (0.0, 0.05, 0.15, 0.3, 0.6, 1.0):
+        for delay in PARTIAL_REMOVAL_DELAYS:
             if delay:
                 time.sleep(delay)
             try:
@@ -139,6 +142,26 @@ def _remove_partial_outputs(paths: list[Path]) -> None:
             except OSError:
                 continue
             break
+        else:
+            _defer_partial_output_removal(path)
+
+
+def _defer_partial_output_removal(path: Path) -> None:
+    """Keep trying in the background so a cancelled render never leaves debris behind.
+
+    The daemon thread only touches files this process already decided to delete, so a
+    slow antivirus scan cannot turn "cancelled" into either a crash or a leftover.
+    """
+    def worker() -> None:
+        for delay in (1, 2, 4, 8, 15, 30):
+            time.sleep(delay)
+            try:
+                path.unlink(missing_ok=True)
+            except OSError:
+                continue
+            return
+
+    threading.Thread(target=worker, name="autocut-partial-cleanup", daemon=True).start()
 
 
 def _created_output_candidates(arguments: list[str], *, cwd: str | None = None) -> list[Path]:

@@ -222,7 +222,14 @@ def test_run_process_cancellation_terminates_owned_ffmpeg(tmp_path: Path) -> Non
         timer.cancel()
     assert raised.value.code == "CANCELLED"
     assert time.monotonic() - began < 10
-    assert not (tmp_path / "cancelled.mp4").exists()
+    # Windows 的杀毒/索引扫描会短暂占住刚写出的文件，删除是「最终一致」的：
+    # 给清理逻辑一点时间，超时仍未消失才算真的残留。
+    output = tmp_path / "cancelled.mp4"
+    for _ in range(40):
+        if not output.exists():
+            break
+        time.sleep(0.25)
+    assert not output.exists()
 
 
 def test_analysis_cache_is_not_written_after_cancellation(tmp_path: Path) -> None:
@@ -294,6 +301,7 @@ def test_partial_output_removal_retries_through_a_transient_lock(tmp_path, monke
 
 def test_partial_output_removal_never_masks_the_cancellation(tmp_path, monkeypatch):
     """A permanently locked file must not turn a cancelled task into a permission error."""
+    monkeypatch.setattr("autocut.media.PARTIAL_REMOVAL_DELAYS", (0.0, 0.0))
     target = tmp_path / "stuck.mp4"
     target.write_bytes(b"partial")
 
