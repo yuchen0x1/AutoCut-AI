@@ -56,6 +56,34 @@ def _creationflags() -> int:
     return subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
 
 
+def _terminate_process_tree(process: subprocess.Popen) -> None:
+    """Stop the media process and every child it spawned.
+
+    On Windows the ffmpeg on PATH is often a shim that launches the real encoder as a
+    child. Terminating only the shim leaves that encoder running: the cancel looks
+    instant, but the output file keeps growing and stays locked, so a cancelled render
+    burns CPU and leaves an undeletable partial file behind. taskkill /T kills the tree.
+    """
+    if os.name == "nt":
+        try:
+            subprocess.run(
+                ["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                creationflags=_creationflags(), check=False,
+            )
+        except OSError:
+            pass
+        if process.poll() is None:
+            process.terminate()
+    else:
+        process.terminate()
+    try:
+        process.wait(timeout=3)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait(timeout=3)
+
+
 def run_process(
     arguments: list[str],
     *,
@@ -106,12 +134,7 @@ def run_process(
                 completed = process.returncode == 0
             finally:
                 if process.poll() is None:
-                    process.terminate()
-                    try:
-                        process.wait(timeout=3)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                        process.wait(timeout=3)
+                    _terminate_process_tree(process)
                 if not completed:
                     _remove_partial_outputs(created_outputs)
         check_cancelled(cancel)
