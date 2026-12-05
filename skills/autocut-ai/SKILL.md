@@ -15,7 +15,7 @@ Use this skill when a user asks to scan local video, audio, image assets, unders
 - Long renders may return a task id. Poll `autocut_get_task_status`; cancel with `autocut_cancel_task` when the user changes direction.
 - Generate a plan with `autocut_generate_edit_plan` before `autocut_create_timeline`, and report the plan mode and warnings. `offline-rules` means evidence-based heuristics, not human-level semantic understanding.
 - Native Jianying compatibility must be treated as unverified until `autocut_open_jianying` output and the user's real desktop session confirm it. If a native operation returns `MANUAL_TAKEOVER_REQUIRED`, say exactly that instead of pretending it succeeded.
-- Never overwrite user media. `export_video` requires an explicit new `.mp4` destination when the service default is not acceptable.
+- Never overwrite user media. `autocut_export_video` requires an explicit new `.mp4` destination when the service default is not acceptable.
 - API keys are read only from user-configured environment variables. Do not ask to store them in project data or settings.
 
 ## Recommended sequence

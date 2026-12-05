@@ -15,6 +15,7 @@ import time
 import uuid
 from typing import Any
 
+from . import __version__
 from . import agent as edit_agent
 from .errors import AutoCutError
 from .jianying import generate_draft, open_jianying
@@ -72,7 +73,7 @@ class AutoCutService:
             pass
         usage = shutil.disk_usage(self.store.home)
         return {
-            "app": {"name": "AutoCut AI", "version": "0.1.0"},
+            "app": {"name": "AutoCut AI", "version": __version__},
             "runtime": {
                 "python": sys.version.split()[0], "platform": platform.platform(),
                 "windows": os.name == "nt", "executable": sys.executable,
@@ -480,10 +481,10 @@ class AutoCutService:
 
     def update_check(self) -> dict[str, Any]:
         try:
-            return check_for_update(current_version="0.1.0")
+            return check_for_update(current_version=__version__)
         except UpdateError as exc:
             return {"status": "unavailable", "code": exc.code, "message": str(exc),
-                    "current_version": "0.1.0", "update_available": False}
+                    "current_version": __version__, "update_available": False}
 
     # ------------------------------------------------------------------
     # Task handlers
@@ -592,8 +593,9 @@ class AutoCutService:
                     start, end = float(segment["start"]), float(segment["end"])
                     start, end = max(start, float(clip.get("source_start", 0))), min(end, source_end)
                     if end > start and segment.get("text", "").strip():
-                        subtitles.append({"start": float(clip["start"]) + start - float(clip.get("source_start", 0)),
-                                          "end": float(clip["start"]) + end - float(clip.get("source_start", 0)),
+                        speed = float(clip.get("speed", 1))
+                        subtitles.append({"start": float(clip["start"]) + (start - float(clip.get("source_start", 0))) / speed,
+                                          "end": float(clip["start"]) + (end - float(clip.get("source_start", 0))) / speed,
                                           "text": segment["text"].strip()})
         if not subtitles:
             raise AutoCutError("NO_TRANSCRIPT_SUBTITLES", "未识别到可映射到时间线的语音字幕。")

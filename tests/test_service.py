@@ -85,3 +85,22 @@ def test_api_key_setting_is_not_stored(tmp_path: Path):
     service = AutoCutService(home=tmp_path)
     with pytest.raises(AutoCutError):
         service.save_settings({"api_key": "not-allowed"})
+
+
+def test_transcript_subtitles_follow_source_trim_and_speed(tmp_path: Path, monkeypatch):
+    service = AutoCutService(home=tmp_path)
+    project = service.create_project("Speed mapped captions")
+    project["media"] = [{"id": "speech", "path": str(tmp_path / "speech.mp4"), "has_audio": True}]
+    project["timeline"]["clips"] = [{
+        "id": "clip", "media_id": "speech", "source_start": 4,
+        "duration": 8, "speed": 2, "start": 0,
+    }]
+    service.save_project(project)
+    monkeypatch.setattr("autocut.service.transcribe_media", lambda *args, **kwargs: {
+        "segments": [{"start": 3, "end": 6, "text": "opening"},
+                     {"start": 10, "end": 13, "text": "ending"}],
+    })
+    service._handle_add_transcript_subtitles({"project_id": project["id"]}, lambda *args: None, None)
+    subtitles = service.get_project(project["id"])["timeline"]["subtitles"]
+    assert subtitles == [{"start": 0, "end": 1, "text": "opening"},
+                         {"start": 3, "end": 4, "text": "ending"}]

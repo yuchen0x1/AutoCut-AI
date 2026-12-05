@@ -27,7 +27,6 @@ KNOWN_WINDOW_SELECTORS: dict[str, dict[str, str]] = {
     "home": {"automation_id": "HomeWindow"},
     "editor": {"automation_id": "MainWindow"},
 }
-PROTECTED_INSTALL_MARKERS = {"JianyingPro.exe", "uninst.exe"}
 
 
 class JianyingError(RuntimeError):
@@ -198,7 +197,6 @@ def _list_drafts(draft_root: Path) -> list[dict]:
                     timeline_paths.append(content)
         if not direct.is_file() and not timeline_paths:
             continue
-        content_paths = ([direct] if direct.is_file() else []) + timeline_paths
         primary = direct if direct.is_file() else timeline_paths[0]
         drafts.append({
             "name": child.name,

@@ -17,11 +17,12 @@
 
 ## 实测验证
 
-- `.venv\Scripts\python.exe -m pytest -q`：35 passed。
+- `.venv\Scripts\python.exe -m pytest -q`：61 passed（构建脚本的两项版本门禁用例需要 PowerShell 允许执行脚本）。
 - FFmpeg 真实合成素材：场景、黑屏、静音、缓存、字幕、配乐、导出完整解码和取消测试通过。
 - CLI `system-info` 实测返回 RTX/FFmpeg/剪映 11.8.6 运行时信息。
 - MCP 官方 `ClientSession` stdio list/call 测试通过。
 - 剪映官方 `jianying-agent-cli.exe` 帮助和权限边界已审计；外部 `lyra-cli.exe` 返回 `unauthorized host process`，未绕过宿主授权。
+- 剪映适配器已验证安装根/版本目录双 exe、嵌套原生草稿只读索引、草稿根与安装目录写保护、版本门禁和带 SHA-256 的备份清单。
 
 ## 当前阶段
 

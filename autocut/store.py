@@ -134,16 +134,65 @@ class Store:
         return json.loads(row["payload"])
 
     def patch_task(self, identifier: str, values: dict):
+        return self.patch_task_if(identifier, values)
+
+    def patch_task_if(self, identifier: str, values: dict, *, statuses=None, owner=None):
+        """Apply a task transition only while its expected state still owns it."""
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT payload FROM tasks WHERE id=?", (identifier,)).fetchone()
             if not row:
                 raise AutoCutError("TASK_NOT_FOUND", "任务不存在。")
             value = json.loads(row["payload"])
+            if statuses is not None and value.get("status") not in statuses:
+                return None
+            if owner is not None and value.get("owner") != owner:
+                return None
             value.update(values)
             value["updated"] = time.time()
             db.execute("UPDATE tasks SET payload=?,updated=? WHERE id=?", (json.dumps(value, ensure_ascii=False, allow_nan=False), value["updated"], identifier))
         return value
+
+    def claim_next_task(self, owner: dict, operations: set[str], *, max_running: int = 1):
+        """Atomically claim one task and enforce a store-wide worker limit."""
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            rows = db.execute("SELECT payload FROM tasks ORDER BY updated ASC").fetchall()
+            tasks = [json.loads(row["payload"]) for row in rows]
+            active = {"running", "pausing", "paused", "cancelling"}
+            if sum(task.get("status") in active for task in tasks) >= max_running:
+                return None
+            task = next((task for task in tasks if task.get("status") == "queued"
+                         and task.get("operation") in operations), None)
+            if task is None:
+                return None
+            task.update(status="running", owner=owner, message="任务开始执行", updated=time.time())
+            db.execute("UPDATE tasks SET payload=?,updated=? WHERE id=?",
+                       (json.dumps(task, ensure_ascii=False, allow_nan=False), task["updated"], task["id"]))
+        return task
+
+    def has_queued_tasks(self, operations: set[str]) -> bool:
+        with self.connect() as db:
+            rows = db.execute("SELECT payload FROM tasks").fetchall()
+        return any(task.get("status") == "queued" and task.get("operation") in operations
+                   for task in (json.loads(row["payload"]) for row in rows))
+
+    def put_retry_task(self, identifier: str, task: dict):
+        """Create at most one retry when multiple clients retry the same task."""
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT payload FROM tasks WHERE id=?", (identifier,)).fetchone()
+            if not row:
+                raise AutoCutError("TASK_NOT_FOUND", "任务不存在。")
+            original = json.loads(row["payload"])
+            if original.get("status") not in {"failed", "cancelled", "interrupted"}:
+                raise AutoCutError("TASK_NOT_RETRYABLE", "只有失败、取消或中断任务可以重试。")
+            original.update(status="retried", message="任务已创建新的重试实例",
+                            retry_task_id=task["id"], updated=time.time())
+            db.execute("UPDATE tasks SET payload=?,updated=? WHERE id=?",
+                       (json.dumps(original, ensure_ascii=False, allow_nan=False), original["updated"], identifier))
+            db.execute("INSERT INTO tasks VALUES(?,?,?)",
+                       (task["id"], json.dumps(task, ensure_ascii=False, allow_nan=False), task["updated"]))
 
     def list_tasks(self):
         with self.connect() as db:

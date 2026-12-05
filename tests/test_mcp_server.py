@@ -71,7 +71,75 @@ def test_codex_config_backup_is_created(tmp_path: Path):
     assert backup.read_text(encoding="utf-8") == config.read_text(encoding="utf-8")
 
 
-def test_real_stdio_client_lists_and_calls_tools():
+def test_registration_uses_requested_codex_home(tmp_path: Path, monkeypatch):
+    import scripts.configure_codex as installer
+    from subprocess import CompletedProcess
+
+    calls = []
+
+    def run(command, **kwargs):
+        calls.append((command, kwargs))
+        return CompletedProcess(command, 1 if "get" in command else 0, "", "")
+
+    monkeypatch.setattr(installer.subprocess, "run", run)
+    installer.register_mcp("autocut-ai", "AutoCut AI", tmp_path)
+    assert len(calls) == 2
+    assert all(kwargs["env"]["CODEX_HOME"] == str(tmp_path) for _, kwargs in calls)
+    assert calls[-1][0][-3:] == [installer.python_executable(), "-m", "autocut.mcp_server"]
+
+
+def test_registration_does_not_claim_success_for_another_checkout(tmp_path: Path, monkeypatch):
+    import scripts.configure_codex as installer
+    from subprocess import CompletedProcess
+
+    calls = []
+
+    def run(command, **kwargs):
+        calls.append(command)
+        return CompletedProcess(command, 0, json.dumps({"transport": {
+            "type": "stdio", "command": "old-python", "args": ["-m", "autocut.mcp_server"],
+            "env": {"PYTHONPATH": "old-checkout"},
+        }}), "")
+
+    monkeypatch.setattr(installer.subprocess, "run", run)
+    with pytest.raises(SystemExit, match="--replace-existing"):
+        installer.register_mcp("autocut-ai", "AutoCut AI", tmp_path)
+    assert len(calls) == 1
+
+
+def test_registration_preserves_matching_configuration(tmp_path: Path, monkeypatch):
+    import scripts.configure_codex as installer
+    from subprocess import CompletedProcess
+
+    calls = []
+
+    def run(command, **kwargs):
+        calls.append(command)
+        return CompletedProcess(command, 0, json.dumps({"transport": {
+            "type": "stdio", "command": installer.python_executable(),
+            "args": ["-m", "autocut.mcp_server"],
+            "env": {"PYTHONPATH": str(installer.project_root()), "AUTOCUT_HOME": "custom-home"},
+        }}), "")
+
+    monkeypatch.setattr(installer.subprocess, "run", run)
+    installer.register_mcp("autocut-ai", "AutoCut AI", tmp_path)
+    assert len(calls) == 1
+
+
+def test_repeated_backups_preserve_both_versions(tmp_path: Path):
+    import scripts.configure_codex as installer
+
+    config = tmp_path / "config.toml"
+    config.write_text("first", encoding="utf-8")
+    first = installer.backup_codex_config(tmp_path)
+    config.write_text("second", encoding="utf-8")
+    second = installer.backup_codex_config(tmp_path)
+    assert first != second
+    assert first.read_text(encoding="utf-8") == "first"
+    assert second.read_text(encoding="utf-8") == "second"
+
+
+def test_real_stdio_client_lists_and_calls_tools(tmp_path: Path):
     """Exercise the official MCP client over the stdio transport."""
     import anyio
     from mcp import ClientSession, StdioServerParameters
@@ -85,6 +153,7 @@ def test_real_stdio_client_lists_and_calls_tools():
     async def exercise():
         environment = dict(os.environ)
         environment["PYTHONPATH"] = str(root)
+        environment["AUTOCUT_HOME"] = str(tmp_path / "autocut-home")
         parameters = StdioServerParameters(
             command=str(python),
             args=["-m", "autocut.mcp_server"],
@@ -101,5 +170,14 @@ def test_real_stdio_client_lists_and_calls_tools():
                 assert not result.isError
                 assert result.structuredContent["status"] == "unsupported"
                 assert result.structuredContent["code"] == "MANUAL_TAKEOVER_REQUIRED"
+                created = await session.call_tool("autocut_create_project", {"name": "MCP isolated smoke"})
+                assert not created.isError
+                project = created.structuredContent
+                assert project["name"] == "MCP isolated smoke"
+                assert project["revision"] == 1
+                listed_projects = await session.call_tool("autocut_list_projects", {})
+                assert not listed_projects.isError
+                assert project["id"] in "".join(item.text for item in listed_projects.content)
+                assert (tmp_path / "autocut-home" / "state.sqlite3").is_file()
 
     anyio.run(exercise)

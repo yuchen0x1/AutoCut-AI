@@ -14,16 +14,34 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install -e ".[dev]"
+      - name: Install FFmpeg
+        shell: pwsh
+        run: |
+          choco install ffmpeg --no-progress --yes
+          ffmpeg -version
+      - run: python -m pip install -e ".[dev,speech,jianying]"
       - run: python -m pytest -q
+      - run: python -m pip_audit --strict
       - name: Build portable package
         shell: pwsh
-        run: .\scripts\build_windows.ps1 -Python python -Version $env:GITHUB_REF_NAME.TrimStart('v')
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          .\scripts\build_windows.ps1 -Python python -Version $version
       - name: Archive package
         shell: pwsh
-        run: Compress-Archive -Path "dist\AutoCut-AI-*" -DestinationPath "dist\AutoCut-AI-$($env:GITHUB_REF_NAME)-windows-x64-portable.zip"
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          $package = "dist\AutoCut-AI-$version-windows-x64"
+          $archive = "dist\AutoCut-AI-$($env:GITHUB_REF_NAME)-windows-x64-portable.zip"
+          Compress-Archive -LiteralPath $package -DestinationPath $archive
+          $hash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path $archive -Leaf)" | Set-Content -LiteralPath dist\SHA256SUMS.txt -Encoding ascii
       - uses: softprops/action-gh-release@v2
         with:
+          name: AutoCut AI ${{ github.ref_name }}
           generate_release_notes: false
           body_path: docs/RELEASE_NOTES.md
-          files: dist/*portable.zip
+          fail_on_unmatched_files: true
+          files: |
+            dist/*portable.zip
+            dist/SHA256SUMS.txt

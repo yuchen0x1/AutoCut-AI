@@ -1,0 +1,332 @@
+{
+  "pyside-LICENSES/LGPL-3.0-only.txt": {
+    "url": "https://code.qt.io/cgit/pyside/pyside-setup.git/plain/LICENSES/LGPL-3.0-only.txt?h=v6.12.0",
+    "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+    "revision": "v6.12.0"
+  },
+  "pyside-LICENSES/GPL-3.0-only.txt": {
+    "url": "https://code.qt.io/cgit/pyside/pyside-setup.git/plain/LICENSES/GPL-3.0-only.txt?h=v6.12.0",
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "revision": "v6.12.0"
+  },
+  "pyside-LICENSES/GPL-2.0-only.txt": {
+    "url": "https://code.qt.io/cgit/pyside/pyside-setup.git/plain/LICENSES/GPL-2.0-only.txt?h=v6.12.0",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "revision": "v6.12.0"
+  },
+  "pyside-LICENSES/Qt-GPL-exception-1.0.txt": {
+    "url": "https://code.qt.io/cgit/pyside/pyside-setup.git/plain/LICENSES/Qt-GPL-exception-1.0.txt?h=v6.12.0",
+    "sha256": "40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2",
+    "revision": "v6.12.0"
+  },
+  "pyside-LICENSES/BSD-3-Clause.txt": {
+    "url": "https://code.qt.io/cgit/pyside/pyside-setup.git/plain/LICENSES/BSD-3-Clause.txt?h=v6.12.0",
+    "sha256": "62803a6fcceef9091a129d7293d2469ea332b35d30f5e1bc4c628a9f35f3d29c",
+    "revision": "v6.12.0"
+  },
+  "qt-third-party-notices/licenses-used-in-qt.html": {
+    "url": "https://doc.qt.io/qt-6.12/licenses-used-in-qt.html",
+    "sha256": "b5bfda6cab6900031fc0597a73bdfe9368e375db3e31d23c3cc2618cdcd93518",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-tika-mimetypes.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-tika-mimetypes.html",
+    "sha256": "f88b415ad5d5b3531e7d372bc28c0d8c8b6f7a15203249c1c27fd6e10d68d8e4",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-blake2.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-blake2.html",
+    "sha256": "33c9953caee25c5fe0ac438ddad9fe31fa77077fb87231311a92544c622e00ed",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-zlib.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-zlib.html",
+    "sha256": "eb815468ac0a54517fb3f82dbc75fa9d1f6e8267ecbede34d7be0c3975124472",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-easing.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-easing.html",
+    "sha256": "ecb00a84892b72dd17fbc85a8a1f613aeda4446dcc46c8bf137c2158e8796779",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-doubleconversion.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-doubleconversion.html",
+    "sha256": "eca246cb3d948864d2eceb2bfa00233b221b3d45ee3cd68788e117918cb5ad4c",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-md4.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-md4.html",
+    "sha256": "8c1daf5ba0f8c7f5abe601ea949f9aea74dbde10ab5553933c9ca4903ae7c044",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-md5.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-md5.html",
+    "sha256": "1a651167a190b4415fc3855f12b748fa3002b07031995057c293b1046b3eb242",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-pcre2-sljit.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-pcre2-sljit.html",
+    "sha256": "47869e2a077c3201345c600d1cb166e6ed9c47b17f0cdfa2a73635930c8de25e",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-pcre2.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-pcre2.html",
+    "sha256": "6abfd5cf604357d942f01201cc895a0a132518062f584b0c4da4240e77ea7c03",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-qeventdispatcher-cf.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-qeventdispatcher-cf.html",
+    "sha256": "d5d1a8aeb1d060e7ccd30c9280821b79d46a567cc4f6c7a7d9f6975cf5982286",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-sha1.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-sha1.html",
+    "sha256": "bef8cfd5ee7f09f5c0d8fb5f75b00f6f052c8b38d9817f26bcdef65405d5cef1",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-sha3-keccak.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-sha3-keccak.html",
+    "sha256": "443caa7fb8f5bd41cb4b1a07ab5786b3464e4fd7d35d21d82dfefb650e59564a",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-sha3-endian.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-sha3-endian.html",
+    "sha256": "2b178ffc1eaea8a5f13fabb80f5ad5817fabf710b68acf40c4f74970e95400bf",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-rfc6234.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-rfc6234.html",
+    "sha256": "2d3fe9adaf6b074ec267a4b14a5ec49c2f546bcdcdfa211e32217ef83d551f23",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-siphash.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-siphash.html",
+    "sha256": "5ac8b6cf5a56d86c2a42401249286fd767e401305584d3e762b9733ad1d6696a",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-tinycbor.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-tinycbor.html",
+    "sha256": "fb8d5b7355f125d11773b67be1b0b6d4290e6b7673ac8f7aebb8d8036ce895b7",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-unicode-character-database.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-unicode-character-database.html",
+    "sha256": "d4e2aa337e3a122d6cc098c41cf62953299eb467e5a7a25fe1fbd3dd7c9c6eb5",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-unicode-cldr.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-unicode-cldr.html",
+    "sha256": "823de9fa1b49e899514e6f01794fa037767502a6a01ebd295b6efd4ae27cb0ab",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-forkfd.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-forkfd.html",
+    "sha256": "7a69b843e90357e67edffc1a7e11233ae8de8ffe7ea21c46d402d6eae400e2f0",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtcore-attribution-tlexpected.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtcore-attribution-tlexpected.html",
+    "sha256": "375585f985c4088f50bfd2e59993ebbfa9a471186e76efb08393642f08cc2c16",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-aglfn.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-aglfn.html",
+    "sha256": "d297c0060f72ada1ffc2d39d34a6b455d6fa823400327b09515baf13ec6d29d5",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-grayraster.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-grayraster.html",
+    "sha256": "37f8932d720d3cb02592e5a9dd4688b8e41ce41e41239a570747f6cb8af7a373",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-cocoa-platform-plugin.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-cocoa-platform-plugin.html",
+    "sha256": "288a05783d6ad07f2a8e67e51b52300019fe6b4385ed9c5c8e2930bb8b7ab5f4",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-d3d12memoryallocator.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-d3d12memoryallocator.html",
+    "sha256": "7960125b82017961074c4e014041d65f3c1d080e27ed67c4bbed9fdfe45b88ad",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-dejayvu.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-dejayvu.html",
+    "sha256": "5405eb5f84afe9bd7297a2236f968c23287ea3caa666e3105a4245ef0826afd4",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-emoji-segmenter.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-emoji-segmenter.html",
+    "sha256": "ac5151a578f7040f891b9a804f6af722f99ca163be3479e4134a6e064d713dd7",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-freetype-bdf.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-freetype-bdf.html",
+    "sha256": "63764b945127875f6bfcc18f10f29a588fe632b12b145907938c858eb31266c4",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-freetype-pcf.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-freetype-pcf.html",
+    "sha256": "bc09674acedab0c34849489293f812183c2b12994a1e9fffb2fdc2bb1fc138c6",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-freetype-zlib.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-freetype-zlib.html",
+    "sha256": "166de2568cb392cfb4e9b4b96505e1fd94bdbc56458447caabe5812f8a34383a",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-freetype.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-freetype.html",
+    "sha256": "971a87ac68418339c93f1209ae2250b937a912a530772f7743d162ab69b3622f",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-harfbuzz-ng.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-harfbuzz-ng.html",
+    "sha256": "ea8af19399dc41448df9d72231cf09d97029c93dc9833a67a6557388096de45f",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-libjpeg.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-libjpeg.html",
+    "sha256": "bdd4f4e89c4b38b38499600df0320a97515591f3c53d2897f7878e3c1f681b8d",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-libpng.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-libpng.html",
+    "sha256": "4006d4cad13ee54b9083793d18a3b8a760df751281bd69202953fcd8084df984",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-md4c.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-md4c.html",
+    "sha256": "d392ec3ace09d97913bb02fb8be2e9a54ecc175c5d7b18af0b97d051a6a9f8e1",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-rhi-miniengine-d3d12-mipmap.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-rhi-miniengine-d3d12-mipmap.html",
+    "sha256": "6766e30c97801abddeb5b5a4bc5ed782385b51951f1198c12e14c1c7b121e0fa",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-android-native-style.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-android-native-style.html",
+    "sha256": "2848bf2236b785baee006e5baed6714cca91fcecbe87c94d458d3ee4c96d767a",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-opengl-es2-headers.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-opengl-es2-headers.html",
+    "sha256": "a42889575e8ce0f70ec5c2c23ff97ff1bc1488b57437ba222f0dd21190636492",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-opengl-headers.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-opengl-headers.html",
+    "sha256": "b0c6b89b74d5b2db50cb868db78069e16b657a411e1bd6f1a1456ae653c9c51c",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-pixman.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-pixman.html",
+    "sha256": "ea9e08fc737cfa55a2ec946f2414875adafcf27b36c9c1c46b476397ffe76cea",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-smooth-scaling-algorithm.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-smooth-scaling-algorithm.html",
+    "sha256": "28a532aadf58b0bafd7a75ef18f1c76781db5657c0a1ed15055090ee35ac0eb4",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-vulkan-xml-spec.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-vulkan-xml-spec.html",
+    "sha256": "73bf9d8b1dc2b075e86308604092636ec393c85db05c167f15892bb3b36c6faa",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-vulkanmemoryallocator.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-vulkanmemoryallocator.html",
+    "sha256": "7dd83778706f429dc3b6836738495f54a9a8ece51ffb84b85a07dac6f25644f0",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-webgradients.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-webgradients.html",
+    "sha256": "45796287150a8c9643e2a1f917eac7bd8d05ad71f779e3e40eee5575b108b0b2",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-wintab.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-wintab.html",
+    "sha256": "d509eee7afcfac64dcbc3f784e3b35229ee4bffed947eb8c06011de75dab50d9",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-xserverhelper.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-xserverhelper.html",
+    "sha256": "17c43992f072d1283cfd15e506d3854eb31df421f93bf8641e20175605b06bf7",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-xcb-xinput.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-xcb-xinput.html",
+    "sha256": "0b01227593230e06bd395cd2fb970781cd30afa7acabf1ff3e2225dfdf1a5bbb",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtgui-attribution-icc-srgb-color-profile.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtgui-attribution-icc-srgb-color-profile.html",
+    "sha256": "dab9409c0de8b0eaee696d960049011448292deb5194c6360fbaf72dd66eddf5",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtimageformats-attribution-libtiff.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtimageformats-attribution-libtiff.html",
+    "sha256": "6fd99f12981bfa04e4cd343a18fcfc1c2d63d5cac3d182742cf5a3985fd0b10c",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtimageformats-attribution-libwebp.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtimageformats-attribution-libwebp.html",
+    "sha256": "9f91b96aa3a294e508cb56b04c26121dc6f83e8fccbc31cbb23341d7f8b1f63f",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtmultimedia-attribution-dr-libs.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtmultimedia-attribution-dr-libs.html",
+    "sha256": "e17aaa89613609f557b2c76215fffc53dc8a3783bc4bc49cfd607e7b201be259",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtmultimedia-attribution-ffmpeg.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtmultimedia-attribution-ffmpeg.html",
+    "sha256": "b156b6dca52b8f2429fc213dd7d5b7c1b5b44d9c70966f279deb0255995f202f",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtmultimedia-attribution-signalsmith-stretch.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtmultimedia-attribution-signalsmith-stretch.html",
+    "sha256": "95813bfbec5be7a9c3bb941f1ca88fefaa915fbf27a790a5e7db9b9f8b9f7d76",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtmultimedia-attribution-tlsf.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtmultimedia-attribution-tlsf.html",
+    "sha256": "a4075168e01eceb27a6d6e2c99efc3a042b4867c30cf081d244fa7653d966c5d",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtmultimedia-attribution-ffmpeg-boost.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtmultimedia-attribution-ffmpeg-boost.html",
+    "sha256": "a0485fbe4bcf6276092e3689d2b25fbd1b76d1ce9323b8d74356eec037287f08",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtmultimedia-attribution-ffmpeg-libjpeg.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtmultimedia-attribution-ffmpeg-libjpeg.html",
+    "sha256": "9c8f1159e63f7e8c97392cb7834fdc683be4774048c2c665f7f74f2ccc5f2bd8",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtmultimedia-attribution-ffmpeg-zlib.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtmultimedia-attribution-ffmpeg-zlib.html",
+    "sha256": "8e1e5926c08b094feeff7d36c85d1fd39cbc5fd9ee34126e767b93840f9d8db5",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtnetwork-attribution-psl-data.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtnetwork-attribution-psl-data.html",
+    "sha256": "ec4c5d8a0ea21488904bed897d729106a7e37719900cd0f456d70cd145e6f9b3",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtnetwork-attribution-libpsl.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtnetwork-attribution-libpsl.html",
+    "sha256": "3f8017a08f56b4b2d90683e3841de7e697156083cd201bc4b9f3276dc4d7e194",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtqml-attribution-masm.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtqml-attribution-masm.html",
+    "sha256": "df788315e9eca90ddbb71241a52c20fd6d72d38b998c129d963cc3ac90d83539",
+    "revision": "Qt 6.12.0 documentation"
+  },
+  "qt-third-party-notices/qtquick-attribution-yoga.html": {
+    "url": "https://doc.qt.io/qt-6.12/qtquick-attribution-yoga.html",
+    "sha256": "aeaa4e555e3aeaf97dfbbc7c1f899ddeb794c2380265f6051aa0dff73171eb44",
+    "revision": "Qt 6.12.0 documentation"
+  }
+}
