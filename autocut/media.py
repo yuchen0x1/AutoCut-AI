@@ -113,8 +113,7 @@ def run_process(
                         process.kill()
                         process.wait(timeout=3)
                 if not completed:
-                    for output in created_outputs:
-                        output.unlink(missing_ok=True)
+                    _remove_partial_outputs(created_outputs)
         check_cancelled(cancel)
         out = stdout_path.read_bytes()[-4_000_000:].decode("utf-8", errors="replace")
         err = stderr_path.read_bytes()[-4_000_000:].decode("utf-8", errors="replace")
@@ -122,6 +121,24 @@ def run_process(
             raise MediaError("MEDIA_PROCESS_FAILED", f"Media process failed ({process.returncode}): {err[-5000:]}")
         notify(progress, 1.0, message)
         return out, err
+
+
+def _remove_partial_outputs(paths: list[Path]) -> None:
+    """Best-effort removal of outputs written by a failed or cancelled process.
+
+    Windows 在 TerminateProcess 之后还会短暂占住句柄，杀毒/索引扫描也可能插一脚，
+    立刻 unlink 会拿到 WinError 32，把正常的 TaskCancelled 变成权限错误。
+    这里退避重试，仍然失败就保留文件交给用户处理 —— 绝不能因为清理失败改变任务结果。
+    """
+    for path in paths:
+        for delay in (0.0, 0.05, 0.15, 0.3, 0.6, 1.0):
+            if delay:
+                time.sleep(delay)
+            try:
+                path.unlink(missing_ok=True)
+            except OSError:
+                continue
+            break
 
 
 def _created_output_candidates(arguments: list[str], *, cwd: str | None = None) -> list[Path]:

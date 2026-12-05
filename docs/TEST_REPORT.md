@@ -8,7 +8,7 @@
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-结果：`61 passed`，另有 2 项 `scripts/build_windows.ps1` 版本门禁的 subtest 需要 PowerShell 允许执行脚本（执行策略为 `Restricted` 的机器上会被拦在脚本加载阶段，CI 的 `windows-latest` 不受影响）。
+结果：`63 passed`，另有 2 项 `scripts/build_windows.ps1` 版本门禁的 subtest 需要 PowerShell 允许执行脚本（执行策略为 `Restricted` 的机器上会被拦在脚本加载阶段，CI 的 `windows-latest` 不受影响）。
 
 覆盖范围包括：剪映安装检测、嵌套草稿只读索引、草稿根/安装目录写保护、版本门禁、备份清单，更新解析、插件 schema、MCP 工具表面和真实 stdio 客户端、FFmpeg 素材扫描、场景/黑屏/静音分析、分析缓存、字幕/配乐导出、完整解码、质量检查、任务取消和转录模型错误分类，以及九个工作区的构建、空状态渲染和表格交互。
 

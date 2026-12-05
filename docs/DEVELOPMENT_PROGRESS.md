@@ -17,7 +17,7 @@
 
 ## 实测验证
 
-- `.venv\Scripts\python.exe -m pytest -q`：61 passed（构建脚本的两项版本门禁用例需要 PowerShell 允许执行脚本）。
+- `.venv\Scripts\python.exe -m pytest -q`：63 passed（构建脚本的两项版本门禁用例需要 PowerShell 允许执行脚本）。
 - FFmpeg 真实合成素材：场景、黑屏、静音、缓存、字幕、配乐、导出完整解码和取消测试通过。
 - CLI `system-info` 实测返回 RTX/FFmpeg/剪映 11.8.6 运行时信息。
 - MCP 官方 `ClientSession` stdio list/call 测试通过。

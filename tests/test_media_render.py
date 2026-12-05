@@ -15,6 +15,7 @@ import pytest
 from autocut.media import (
     MediaError,
     TaskCancelled,
+    _remove_partial_outputs,
     analyze_media,
     executable,
     probe_media,
@@ -270,3 +271,35 @@ def test_failed_process_removes_only_a_new_partial_output(tmp_path: Path) -> Non
 )
 def test_transcription_worker_error_classification(message: str, expected: str) -> None:
     assert classify_worker_error(RuntimeError(message)) == expected
+
+
+def test_partial_output_removal_retries_through_a_transient_lock(tmp_path, monkeypatch):
+    """TerminateProcess releases file handles slightly later on Windows; one EPERM must not win."""
+    target = tmp_path / "locked.mp4"
+    target.write_bytes(b"partial")
+    original = Path.unlink
+    attempts = {"count": 0}
+
+    def flaky(self, missing_ok=False):
+        if self == target and attempts["count"] < 2:
+            attempts["count"] += 1
+            raise PermissionError(32, "The process cannot access the file")
+        return original(self, missing_ok=missing_ok)
+
+    monkeypatch.setattr(Path, "unlink", flaky)
+    _remove_partial_outputs([target])
+    assert not target.exists()
+    assert attempts["count"] == 2
+
+
+def test_partial_output_removal_never_masks_the_cancellation(tmp_path, monkeypatch):
+    """A permanently locked file must not turn a cancelled task into a permission error."""
+    target = tmp_path / "stuck.mp4"
+    target.write_bytes(b"partial")
+
+    def always_locked(self, missing_ok=False):
+        raise PermissionError(32, "still in use")
+
+    monkeypatch.setattr(Path, "unlink", always_locked)
+    _remove_partial_outputs([target])
+    assert target.exists()
