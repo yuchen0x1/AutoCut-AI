@@ -12,7 +12,8 @@ Push-Location -LiteralPath $root
 try {
     # Validate all version sources before using the requested version in a path.
     $versionCheck = @'
-import re, struct, sys, tomllib
+import os, re, struct, sys, tomllib
+sys.path.insert(0, os.getcwd())  # the snippet runs from temp, keep repo root importable
 from pathlib import Path
 from autocut import __version__
 metadata_version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
@@ -25,7 +26,16 @@ if sys.platform != "win32" or struct.calcsize("P") != 8:
     raise SystemExit("The windows-x64 package requires a 64-bit Windows Python interpreter.")
 print(requested)
 '@
-    $versionOutput = @(& $Python -c $versionCheck $Version)
+    # Windows PowerShell 5.1 drops embedded double quotes when a multi-line string is
+    # passed to a native program via -c, which turns the regex above into a syntax error.
+    # Writing the snippet to a temp file keeps 5.1 and pwsh 7 behaviour identical.
+    $versionScript = Join-Path ([System.IO.Path]::GetTempPath()) "autocut-version-check.py"
+    try {
+        [System.IO.File]::WriteAllText($versionScript, $versionCheck, [System.Text.UTF8Encoding]::new($false))
+        $versionOutput = @(& $Python $versionScript $Version)
+    } finally {
+        Remove-Item -LiteralPath $versionScript -ErrorAction SilentlyContinue
+    }
     if ($LASTEXITCODE -ne 0) { throw "Package version/platform validation failed." }
     $Version = $versionOutput[-1].Trim()
     $dist = Join-Path $root "dist\AutoCut-AI-$Version-windows-x64"
@@ -45,8 +55,8 @@ print(requested)
         --hidden-import PySide6.QtMultimedia `
         --hidden-import PySide6.QtMultimediaWidgets `
         --collect-data pyJianYingDraft `
-        --add-data "plugins\strategies.json;plugins" `
-        --add-data "plugins\plugin.schema.json;plugins" `
+        --add-data "$root\plugins\strategies.json;plugins" `
+        --add-data "$root\plugins\plugin.schema.json;plugins" `
         $entryPoint
     if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed with exit code $LASTEXITCODE" }
     $built = Join-Path $root "dist\AutoCut AI"
