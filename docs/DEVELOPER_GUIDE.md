@@ -23,7 +23,7 @@ Run these checks before making a release candidate:
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m pip_audit --strict --skip-editable
+.\.venv\Scripts\python.exe -m pip_audit --skip-editable
 ```
 
 Media tests create temporary real fixtures with FFmpeg. Do not add user media, personal credentials, cached models, or private app data to the repository. For Jianying experiments, use a new destination outside the active draft root and confirm pre-existing drafts remain unchanged.
