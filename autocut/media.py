@@ -69,7 +69,10 @@ def run_process(
     """Spool logs to disk to avoid pipe deadlocks; kill the owned process on cancel."""
     check_cancelled(cancel)
     started = time.monotonic()
-    with tempfile.TemporaryDirectory(prefix="autocut-process-") as folder:
+    # 取消时子进程刚被 TerminateProcess，Windows 上句柄释放比进程退出慢一拍，
+    # 临时目录清理会拿到 WinError 32 并盖掉真正的 TaskCancelled。
+    # 这里只关心日志内容，清理失败交给系统临时目录回收，不能让取消变成一个「权限错误」。
+    with tempfile.TemporaryDirectory(prefix="autocut-process-", ignore_cleanup_errors=True) as folder:
         stdout_path = Path(folder) / "stdout.log"
         stderr_path = Path(folder) / "stderr.log"
         created_outputs = _created_output_candidates(arguments, cwd=cwd)
