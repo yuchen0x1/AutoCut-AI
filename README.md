@@ -106,7 +106,7 @@ See [the compatibility evidence](docs/JIANYING_COMPATIBILITY.md) before using th
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m pip_audit --strict
+.\.venv\Scripts\python.exe -m pip_audit --strict --skip-editable
 .\scripts\build_windows.ps1
 ```
 
