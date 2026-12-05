@@ -6,7 +6,9 @@ param(
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).Path
 if (-not $Python) { $Python = Join-Path $root ".venv\Scripts\python.exe" }
-$Python = (Get-Command $Python -CommandType Application -ErrorAction Stop).Source
+# Get-Command 在多 Python（WindowsApps 别名、多个版本）环境里会返回多个应用，
+# .Source 直接变成数组，后面 & $Python 就会报「不是可识别的程序」。只取第一个。
+$Python = @(Get-Command $Python -CommandType Application -ErrorAction Stop)[0].Source
 
 Push-Location -LiteralPath $root
 try {
