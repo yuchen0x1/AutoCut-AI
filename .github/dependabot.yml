@@ -1,5 +1,6 @@
 version: 2
-updates:/n  - package-ecosystem: pip
+updates:
+  - package-ecosystem: pip
     directory: /
     schedule:
       interval: weekly
